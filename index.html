@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLSU Express Check-In Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-placeholder">CLSU</div>
+                <div class="header-text">
+                    <h1>Central Luzon State University</h1>
+                    <h2>Express Check-In Form</h2>
+                    <p>Wellness & Support Pre-Session Form</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Form -->
+        <form id="expressCheckInForm" class="express-form">
+            
+            <!-- Section 1: Student Information -->
+            <section class="form-section">
+                <h3>Student Information</h3>
+                <div class="form-group">
+                    <label for="studentId" class="form-label">Student ID <span class="optional">(Optional)</span></label>
+                    <input type="text" id="studentId" name="studentId" class="form-control" placeholder="Enter your student ID">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Year Level <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="yearLevel" value="1st Year" required>
+                            <span class="radio-custom"></span>
+                            1st Year
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="yearLevel" value="2nd Year" required>
+                            <span class="radio-custom"></span>
+                            2nd Year
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="yearLevel" value="3rd Year" required>
+                            <span class="radio-custom"></span>
+                            3rd Year
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="yearLevel" value="4th Year" required>
+                            <span class="radio-custom"></span>
+                            4th Year
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="yearLevel" value="Graduate Student" required>
+                            <span class="radio-custom"></span>
+                            Graduate Student
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="college" class="form-label">College/Department <span class="optional">(Optional)</span></label>
+                    <input type="text" id="college" name="college" class="form-control" placeholder="Enter your college or department">
+                </div>
+            </section>
+
+            <!-- Section 2: Mood Assessment -->
+            <section class="form-section">
+                <h3>How Are You Feeling Today?</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Current Mood Level <span class="required">*</span></label>
+                    <div class="mood-slider-container">
+                        <div class="mood-emojis">
+                            <span class="emoji" data-mood="1">😢</span>
+                            <span class="emoji" data-mood="2">😕</span>
+                            <span class="emoji" data-mood="3">😐</span>
+                            <span class="emoji" data-mood="4">🙂</span>
+                            <span class="emoji" data-mood="5">😊</span>
+                        </div>
+                        <input type="range" id="moodSlider" name="mood" min="1" max="5" value="3" class="mood-slider" required>
+                        <div class="mood-labels">
+                            <span>Very Low</span>
+                            <span>Low</span>
+                            <span>Neutral</span>
+                            <span>Good</span>
+                            <span>Very Good</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">What brings you here today? <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="Academic concerns (grades, course load, deadlines)">
+                            <span class="checkbox-custom"></span>
+                            Academic concerns (grades, course load, deadlines)
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="Financial stress">
+                            <span class="checkbox-custom"></span>
+                            Financial stress
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="Family/relationship issues">
+                            <span class="checkbox-custom"></span>
+                            Family/relationship issues
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="Health concerns">
+                            <span class="checkbox-custom"></span>
+                            Health concerns
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="Homesickness/adjustment issues">
+                            <span class="checkbox-custom"></span>
+                            Homesickness/adjustment issues
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="Career/future planning">
+                            <span class="checkbox-custom"></span>
+                            Career/future planning
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="Mental health support">
+                            <span class="checkbox-custom"></span>
+                            Mental health support
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="Housing/dormitory issues">
+                            <span class="checkbox-custom"></span>
+                            Housing/dormitory issues
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="Other">
+                            <span class="checkbox-custom"></span>
+                            Other
+                        </label>
+                    </div>
+                    <div class="error-message" id="concernsError"></div>
+                </div>
+            </section>
+
+            <!-- Section 3: Your Visit -->
+            <section class="form-section">
+                <h3>Your Visit</h3>
+                
+                <div class="form-group">
+                    <label for="description" class="form-label">Brief description of your concern <span class="optional">(Optional)</span></label>
+                    <textarea id="description" name="description" class="form-control" rows="4" maxlength="200" placeholder="Tell us more about what you're experiencing..."></textarea>
+                    <div class="character-counter">
+                        <span id="charCount">0</span>/200 characters
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">How urgent do you feel this issue is? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="urgency" value="Can wait a few days" required>
+                            <span class="radio-custom"></span>
+                            Can wait a few days
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="urgency" value="Need help this week" required>
+                            <span class="radio-custom"></span>
+                            Need help this week
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="urgency" value="Need immediate attention" required>
+                            <span class="radio-custom"></span>
+                            Need immediate attention
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Have you sought help for this before? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="previousHelp" value="Yes, at CLSU" required>
+                            <span class="radio-custom"></span>
+                            Yes, at CLSU
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="previousHelp" value="Yes, elsewhere" required>
+                            <span class="radio-custom"></span>
+                            Yes, elsewhere
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="previousHelp" value="No, this is my first time" required>
+                            <span class="radio-custom"></span>
+                            No, this is my first time
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Follow-Up Preferences -->
+            <section class="form-section">
+                <h3>Follow-Up Preferences</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">What type of support would be most helpful? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="supportType" value="One-on-one counseling session" required>
+                            <span class="radio-custom"></span>
+                            One-on-one counseling session
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="supportType" value="Academic advising" required>
+                            <span class="radio-custom"></span>
+                            Academic advising
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="supportType" value="Group workshop/seminar" required>
+                            <span class="radio-custom"></span>
+                            Group workshop/seminar
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="supportType" value="Resource referral" required>
+                            <span class="radio-custom"></span>
+                            Resource referral
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="supportType" value="Just someone to listen" required>
+                            <span class="radio-custom"></span>
+                            Just someone to listen
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Best way to follow up with you: <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="followupMethod" value="Email" required>
+                            <span class="radio-custom"></span>
+                            Email
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="followupMethod" value="Text/SMS" required>
+                            <span class="radio-custom"></span>
+                            Text/SMS
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="followupMethod" value="Phone call" required>
+                            <span class="radio-custom"></span>
+                            Phone call
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="followupMethod" value="In-person appointment" required>
+                            <span class="radio-custom"></span>
+                            In-person appointment
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="followupMethod" value="No follow-up needed" required>
+                            <span class="radio-custom"></span>
+                            No follow-up needed
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email <span class="optional">(Optional)</span></label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile" class="form-label">Mobile <span class="optional">(Optional)</span></label>
+                        <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="+63 900 000 0000">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Privacy Preferences -->
+            <section class="form-section">
+                <h3>Confidentiality</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Privacy preference: <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="privacy" value="Use my name and ID for personalized support" required>
+                            <span class="radio-custom"></span>
+                            Use my name and ID for personalized support
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="privacy" value="Keep my responses anonymous" required>
+                            <span class="radio-custom"></span>
+                            Keep my responses anonymous
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn--primary btn--lg">Submit Check-In Form</button>
+            </div>
+        </form>
+
+        <!-- Success Message (Hidden by default) -->
+        <div id="successMessage" class="success-message hidden">
+            <div class="success-content">
+                <div class="success-icon">✓</div>
+                <h3>Thank you for submitting your check-in form!</h3>
+                <p>Your responses have been received. Our wellness team will review your information and follow up with you according to your preferences.</p>
+                <div class="next-steps">
+                    <h4>Next Steps:</h4>
+                    <ul>
+                        <li>You will receive a confirmation email (if provided)</li>
+                        <li>A counselor will contact you within 24-48 hours for urgent matters</li>
+                        <li>For immediate emergencies, please contact Campus Security at (044) 456-0107</li>
+                    </ul>
+                </div>
+                <button type="button" class="btn btn--secondary" onclick="resetForm()">Submit Another Form</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

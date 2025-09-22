@@ -1,0 +1,96 @@
+
+# EXPRESS CHECK-IN FORM - IMPLEMENTATION GUIDE
+
+## TECHNICAL SETUP (Day 1-2)
+
+### 1. Google Forms Setup
+- Create new Google Form titled "CLSU Express Check-In - Wellness Support"
+- Add CLSU logo/branding in header
+- Set form to collect email addresses (optional)
+- Configure sections matching the markdown template
+
+### 2. Form Configuration
+- Question 4 (Mood): Use Linear Scale (1-5)
+- Question 5 (Concerns): Use Checkboxes with "Other" option
+- Question 6 (Description): Use Short Answer with 200 character limit
+- Questions 7-12: Use Multiple Choice or Checkboxes as appropriate
+
+### 3. Response Handling
+- Link to Google Sheets for automatic data collection
+- Set up conditional formatting:
+  - RED: Mood ≤ 2 OR Urgency = "Need immediate attention"
+  - YELLOW: Mood = 3 OR Urgency = "Need help this week"
+  - GREEN: Mood ≥ 4 AND Urgency = "Can wait a few days"
+
+## WORKFLOW PROCESS (Day 3-4)
+
+### Staff Training Protocol
+1. **Morning Briefing (15 minutes)**
+   - Check overnight high-risk submissions (RED flagged)
+   - Review day's appointments with pre-session data
+
+2. **Pre-Session Prep (5 minutes per student)**
+   - Read form responses
+   - Prepare relevant resources/referrals
+   - Note follow-up preferences
+
+3. **During Session**
+   - Reference student's stated concerns
+   - Validate mood assessment
+   - Confirm follow-up preferences
+
+4. **Post-Session (2 minutes)**
+   - Mark "Session Completed" in spreadsheet
+   - Rate "Form Accuracy" (1-5)
+   - Add brief outcome notes
+
+## DEPLOYMENT STRATEGY (Day 5-7)
+
+### Phase 1: QR Code Distribution
+- Create QR code linking to form
+- Print posters for:
+  - OSA office entrance
+  - Library study areas
+  - Dormitory bulletin boards
+  - Campus clinic waiting area
+
+### Phase 2: Digital Distribution
+- Share link via:
+  - CLSU-ACT platform announcement
+  - Student organization group chats
+  - Faculty email to share with classes
+  - Campus Facebook groups
+
+### Phase 3: Staff Integration
+- Brief counselors/advisors on form purpose
+- Provide quick reference guide for interpreting responses
+- Set up notification system for urgent cases
+
+## SUCCESS METRICS
+
+### Week 1 Targets:
+- 50+ form submissions
+- 80% completion rate (students who start, finish form)
+- Staff satisfaction ≥ 4/5 on usefulness
+
+### Week 2 Targets:
+- 100+ submissions
+- 15% reduction in appointment no-shows
+- Average 5-minute staff prep time per session
+
+## RISK MITIGATION
+
+### Technical Issues:
+- Backup: Simple paper version available
+- Test form functionality before launch
+- Have IT support contact ready
+
+### Privacy Concerns:
+- Clear privacy policy on form
+- Anonymous option prominently displayed
+- Staff training on confidentiality
+
+### Low Adoption:
+- Student ambassador promotion
+- Faculty encouragement in classes
+- Small incentive (campus store discount for first 100 users)
